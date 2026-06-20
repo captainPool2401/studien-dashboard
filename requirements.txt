@@ -1,0 +1,2 @@
+# Keine externen Abhängigkeiten erforderlich.
+# Tkinter, json, dataclasses und enum gehören zur Python-Standardbibliothek.

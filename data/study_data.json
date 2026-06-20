@@ -1,0 +1,121 @@
+{
+  "student": {
+    "matrikelnummer": "IU14109769",
+    "name": "Mohammed Ali Mackfaye",
+    "startdatum": "2025-10-01",
+    "ziele": [
+      {
+        "bezeichnung": "Studium abschließen",
+        "zielwert": 180.0,
+        "aktueller_wert": 10.0,
+        "status": "in Bearbeitung"
+      },
+      {
+        "bezeichnung": "Angestrebter Notendurchschnitt",
+        "zielwert": 2.0,
+        "aktueller_wert": 1.85,
+        "status": "im Zielbereich"
+      }
+    ],
+    "belegungen": [
+      {
+        "modul": "Objektorientierte Programmierung",
+        "belegungsdatum": "2026-04-01",
+        "status": "bestanden",
+        "lerneinheiten": [
+          {
+            "datum": "2026-04-05",
+            "dauer_stunden": 3.5,
+            "beschreibung": "UML wiederholt"
+          },
+          {
+            "datum": "2026-04-07",
+            "dauer_stunden": 5.0,
+            "beschreibung": "Python-Klassen umgesetzt"
+          }
+        ]
+      },
+      {
+        "modul": "Datenbanken",
+        "belegungsdatum": "2026-04-01",
+        "status": "in_bearbeitung",
+        "lerneinheiten": [
+          {
+            "datum": "2026-04-10",
+            "dauer_stunden": 2.0,
+            "beschreibung": "SQL Grundlagen"
+          }
+        ]
+      },
+      {
+        "modul": "IT-Sicherheit",
+        "belegungsdatum": "2026-04-01",
+        "status": "bestanden",
+        "lerneinheiten": [
+          {
+            "datum": "2026-04-12",
+            "dauer_stunden": 4.0,
+            "beschreibung": "CIA-Triade und Bedrohungen"
+          }
+        ]
+      }
+    ]
+  },
+  "studiengang": {
+    "name": "B.Sc. Cyber Security",
+    "gesamt_ects": 180,
+    "regelstudienzeit_semester": 6,
+    "semester": [
+      {
+        "nummer": 1,
+        "startdatum": "2025-10-01",
+        "enddatum": "2026-03-31",
+        "module": [
+          {
+            "name": "Objektorientierte Programmierung",
+            "ects": 5,
+            "pruefungsleistungen": [
+              {
+                "datum": "2026-05-15",
+                "note": 1.7,
+                "art": "Projektarbeit",
+                "gewichtung": 1.0
+              }
+            ]
+          },
+          {
+            "name": "Datenbanken",
+            "ects": 5,
+            "pruefungsleistungen": [
+              {
+                "datum": "2026-06-20",
+                "note": null,
+                "art": "Klausur",
+                "gewichtung": 1.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "nummer": 2,
+        "startdatum": "2026-04-01",
+        "enddatum": "2026-09-30",
+        "module": [
+          {
+            "name": "IT-Sicherheit",
+            "ects": 5,
+            "pruefungsleistungen": [
+              {
+                "datum": "2026-07-10",
+                "note": 2.0,
+                "art": "Hausarbeit",
+                "gewichtung": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
