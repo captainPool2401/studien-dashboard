@@ -15,6 +15,8 @@ class DashboardController:
         statistics_service: StatisticsService,
         repository: DashboardRepository,
     ) -> None:
+        # Der Controller hält die Objekte, die er zur Koordination braucht.
+        # Er berechnet selbst keine Kennzahlen, sondern delegiert an den Service.
         self.student = student
         self.studiengang = studiengang
         self.statistics_service = statistics_service
@@ -22,6 +24,8 @@ class DashboardController:
 
     def lade_dashboard_daten(self, semester_nummer: int | None = None) -> DashboardDataDTO:
         """Liefert vorbereitete Dashboard-Daten für die View."""
+        # Die View fragt beim Controller nach Daten.
+        # Der Controller lässt den Service daraus ein DTO für die Anzeige bauen.
         return self.statistics_service.erstelle_dashboard_daten(
             student=self.student,
             studiengang=self.studiengang,
@@ -30,4 +34,6 @@ class DashboardController:
 
     def speichere_daten(self) -> None:
         """Speichert den aktuellen Stand über das Repository."""
+        # Die View speichert nicht direkt in JSON. Sie sagt nur dem Controller,
+        # dass gespeichert werden soll. Das Repository übernimmt den Dateizugriff.
         self.repository.save(self.student, self.studiengang)

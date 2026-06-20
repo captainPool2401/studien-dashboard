@@ -8,16 +8,22 @@ class StatisticsService:
 
     def fortschritt_prozent(self, student: Student, studiengang: Studiengang) -> float:
         """Berechnet den Studienfortschritt anhand bestandener ECTS."""
+        # Studienfortschritt = bereits bestandene ECTS / gesamte ECTS.
+        # Beispiel: 10 bestandene ECTS von 180 ECTS ergeben 5,56 Prozent.
         if studiengang.gesamt_ects == 0:
             return 0.0
         return student.absolvierte_ects() / studiengang.gesamt_ects * 100
 
     def verbleibende_ects(self, student: Student, studiengang: Studiengang) -> int:
         """Berechnet die noch offenen ECTS bis zum Studienabschluss."""
+        # max(..., 0) verhindert negative Werte, falls mehr ECTS als geplant
+        # eingetragen wurden.
         return max(studiengang.gesamt_ects - student.absolvierte_ects(), 0)
 
     def notendurchschnitt_text(self, student: Student) -> str:
         """Formatiert den gewichteten Notendurchschnitt."""
+        # Die eigentliche Durchschnittsberechnung liegt in der Domain-Klasse
+        # Student. Der Service formatiert das Ergebnis nur für das Dashboard.
         durchschnitt = student.notendurchschnitt()
         return "-" if durchschnitt is None else f"{durchschnitt:.2f}"
 
@@ -32,12 +38,18 @@ class StatisticsService:
         semester_nummer: int | None = None,
     ) -> DashboardDataDTO:
         """Bereitet alle für die View benötigten Dashboard-Daten auf."""
+        # Standardmäßig werden alle Belegungen angezeigt.
         belegungen = student.belegungen
         if semester_nummer is not None:
+            # Wenn ein Semester ausgewählt wurde, werden nur die Module dieses
+            # Semesters angezeigt.
             semester = next((s for s in studiengang.semester if s.nummer == semester_nummer), None)
             erlaubte_module = {modul.name for modul in semester.module} if semester else set()
             belegungen = [b for b in belegungen if b.modul.name in erlaubte_module]
 
+        # Aus Domain-Objekten werden einfache Anzeigeobjekte gebaut.
+        # Dadurch muss die View nicht direkt mit Student, Modul oder Belegung
+        # rechnen.
         module = [
             ModuleDashboardDTO(
                 name=belegung.modul.name,
@@ -50,6 +62,7 @@ class StatisticsService:
             for belegung in belegungen
         ]
 
+        # Auch Studienziele werden als fertige Anzeigedaten übergeben.
         ziele = [
             ZielDashboardDTO(
                 bezeichnung=ziel.bezeichnung,
@@ -60,6 +73,8 @@ class StatisticsService:
             for ziel in student.ziele
         ]
 
+        # Hier werden die Gesamtkennzahlen für die vier Karten im Dashboard
+        # vorbereitet.
         absolvierte_ects = student.absolvierte_ects()
         gesamt_ects = studiengang.gesamt_ects
         return DashboardDataDTO(

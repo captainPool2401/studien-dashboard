@@ -9,8 +9,11 @@ class DashboardView:
     """Tkinter-View des Studien-Dashboards."""
 
     def __init__(self, controller: DashboardController) -> None:
+        # Die View bekommt nur den Controller. Sie kennt Repository und Service
+        # nicht direkt. Dadurch bleibt die Oberfläche von der Fachlogik getrennt.
         self.controller = controller
         self.current_semester: int | None = None
+        # Beim Start werden die ersten Dashboard-Daten geladen.
         self.dashboard_data = self.controller.lade_dashboard_daten()
         self.root = tk.Tk()
         self.root.title("Studien-Dashboard")
@@ -26,6 +29,8 @@ class DashboardView:
         self.root.mainloop()
 
     def _build_layout(self) -> None:
+        # In dieser Methode wird nur die Oberfläche aufgebaut:
+        # Header, Kennzahlen-Karten, Semester-Navigation und Tabelle.
         self.header = ttk.Frame(self.root, padding=15)
         self.header.pack(fill="x")
 
@@ -44,6 +49,7 @@ class DashboardView:
 
         self.summary_labels: dict[str, ttk.Label] = {}
         for key in ["Fortschritt", "ECTS", "Notendurchschnitt", "Lernstunden"]:
+            # Jede Kennzahl bekommt eine eigene kleine Karte.
             card = ttk.LabelFrame(self.summary_frame, text=key, padding=10)
             card.pack(side="left", fill="x", expand=True, padx=5)
             label = ttk.Label(card, text="-", font=("Arial", 14, "bold"))
@@ -57,6 +63,8 @@ class DashboardView:
         self.sidebar.pack(side="left", fill="y", padx=(0, 10))
 
         for semester_nummer in self.dashboard_data.semester_nummern:
+            # Durch lambda mit Default-Wert wird die jeweilige Semester-Nummer
+            # korrekt an den Button gebunden.
             button = ttk.Button(
                 self.sidebar,
                 text=f"Semester {semester_nummer}",
@@ -95,12 +103,15 @@ class DashboardView:
         ttk.Button(self.actions, text="Alle Module anzeigen", command=lambda: self._populate_modules()).pack(side="left", padx=8)
 
     def _populate_modules(self, semester_nummer: int | None = None) -> None:
+        # Beim Klick auf ein Semester werden neue DTO-Daten vom Controller
+        # geholt. Die View berechnet die Werte nicht selbst.
         self.current_semester = semester_nummer
         self.dashboard_data = self.controller.lade_dashboard_daten(semester_nummer)
         for item in self.tree.get_children():
             self.tree.delete(item)
 
         for modul in self.dashboard_data.module:
+            # Das DTO enthält bereits formatierte Werte wie Note und Lernstunden.
             self.tree.insert(
                 "",
                 "end",
@@ -116,6 +127,7 @@ class DashboardView:
         self._populate_goals(self.dashboard_data)
 
     def _update_summary(self) -> None:
+        # Die Kennzahlen oben im Dashboard kommen ebenfalls aus dem DTO.
         data = self.controller.lade_dashboard_daten()
         self.summary_labels["Fortschritt"].config(text=data.fortschritt)
         self.summary_labels["ECTS"].config(text=data.ects)
@@ -123,6 +135,7 @@ class DashboardView:
         self.summary_labels["Lernstunden"].config(text=data.lernstunden)
 
     def _populate_goals(self, data: DashboardDataDTO) -> None:
+        # Ziel-Labels werden bei jeder Aktualisierung neu aufgebaut.
         for label in self.goal_labels:
             label.destroy()
         self.goal_labels.clear()
@@ -143,6 +156,8 @@ class DashboardView:
             self.goal_labels.append(label)
 
     def _save_data(self) -> None:
+        # Die View löst nur das Speichern aus. Der eigentliche Dateizugriff
+        # passiert über Controller und Repository.
         self.controller.speichere_daten()
         messagebox.showinfo("Gespeichert", "Die Beispieldaten wurden unter data/study_data.json gespeichert.")
 

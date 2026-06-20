@@ -63,6 +63,8 @@ Das Projekt folgt der in Phase 2 beschriebenen Schichtenlogik:
 - `DTO`: transportiert vorbereitete Anzeigedaten zur View.
 - `Domain`: enthält fachliche Klassen wie `Student`, `Modul`, `Belegung`, `Pruefungsleistung`, `Lerneinheit` und `Ziel`.
 
+Eine ausführlichere Erklärung der Klassen, Berechnungen und OOP-Konzepte befindet sich in `docs/code_erklaerung_phase3.md`.
+
 ## Voraussetzungen
 
 - Python 3.11 oder neuer

@@ -19,6 +19,8 @@ class JsonDashboardRepository(DashboardRepository):
     """Konkretes Repository für die Speicherung der Dashboard-Daten als JSON."""
 
     def __init__(self, file_path: str | Path) -> None:
+        # Der Dateipfad wird als Path-Objekt gespeichert, damit plattform-
+        # unabhängige Pfade unter macOS, Linux und Windows funktionieren.
         self.file_path = Path(file_path)
 
     def load(self) -> tuple[Student, Studiengang] | None:
@@ -26,20 +28,27 @@ class JsonDashboardRepository(DashboardRepository):
         if not self.file_path.exists():
             return None
 
+        # Ab hier wird die JSON-Datei gelesen.
         with self.file_path.open("r", encoding="utf-8") as file:
             data = json.load(file)
 
+        # JSON enthält nur einfache Daten. Deshalb werden daraus wieder
+        # richtige Domain-Objekte wie Student, Studiengang, Modul usw. gebaut.
         studiengang = self._load_studiengang(data.get("studiengang", {}))
         student = self._load_student(data.get("student", {}), studiengang)
         return student, studiengang
 
     def save(self, student: Student, studiengang: Studiengang) -> None:
         """Speichert Dashboard-Daten als gut lesbare JSON-Datei."""
+        # Der data-Ordner wird erstellt, falls er noch nicht existiert.
         self.file_path.parent.mkdir(parents=True, exist_ok=True)
+        # Domain-Objekte werden zuerst in ein Dictionary umgewandelt und dann
+        # als JSON-Datei gespeichert.
         with self.file_path.open("w", encoding="utf-8") as file:
             json.dump(self._to_dict(student, studiengang), file, indent=2, ensure_ascii=False)
 
     def _load_studiengang(self, data: dict[str, Any]) -> Studiengang:
+        # Aus den JSON-Daten wird die allgemeine Studienstruktur rekonstruiert.
         studiengang = Studiengang(
             name=data.get("name", "Unbekannter Studiengang"),
             gesamt_ects=int(data.get("gesamt_ects", 0)),
@@ -47,14 +56,18 @@ class JsonDashboardRepository(DashboardRepository):
         )
 
         for semester_data in data.get("semester", []):
+            # Jedes Semester aus JSON wird wieder zu einem Semester-Objekt.
             semester = Semester(
                 nummer=int(semester_data["nummer"]),
                 startdatum=date.fromisoformat(semester_data["startdatum"]),
                 enddatum=date.fromisoformat(semester_data["enddatum"]),
             )
             for modul_data in semester_data.get("module", []):
+                # Jedes Modul aus JSON wird wieder zu einem Modul-Objekt.
                 modul = Modul(name=modul_data["name"], ects=int(modul_data["ects"]))
                 for pruefung_data in modul_data.get("pruefungsleistungen", []):
+                    # Die Note liegt bei der Prüfungsleistung, nicht bei der
+                    # Belegung. Das entspricht der Phase-2-Reflexion.
                     modul.add_pruefungsleistung(
                         Pruefungsleistung(
                             datum=date.fromisoformat(pruefung_data["datum"]),
@@ -69,11 +82,15 @@ class JsonDashboardRepository(DashboardRepository):
         return studiengang
 
     def _load_student(self, data: dict[str, Any], studiengang: Studiengang) -> Student:
+        # Der Student enthält die individuellen Daten: Belegungen, Lernzeiten
+        # und persönliche Ziele.
         student = Student(
             matrikelnummer=data.get("matrikelnummer", ""),
             name=data.get("name", "Unbekannter Student"),
             startdatum=date.fromisoformat(data.get("startdatum", date.today().isoformat())),
         )
+        # Damit Belegungen wieder auf die passenden Modul-Objekte zeigen,
+        # werden die Module über ihren Namen auffindbar gemacht.
         module_by_name = {modul.name: modul for modul in studiengang.alle_module()}
 
         for belegung_data in data.get("belegungen", []):
@@ -85,6 +102,8 @@ class JsonDashboardRepository(DashboardRepository):
                 status=self._parse_belegungsstatus(belegung_data.get("status")),
             )
             for lerneinheit_data in belegung_data.get("lerneinheiten", []):
+                # Lernzeiten gehören zur Belegung, weil sie individuell pro
+                # Student und Modul entstehen.
                 belegung.add_lerneinheit(
                     Lerneinheit(
                         datum=date.fromisoformat(lerneinheit_data["datum"]),
@@ -115,6 +134,8 @@ class JsonDashboardRepository(DashboardRepository):
         return student
 
     def _to_dict(self, student: Student, studiengang: Studiengang) -> dict[str, Any]:
+        # Diese Methode macht aus Domain-Objekten einfache Python-Dictionaries.
+        # Das ist nötig, weil json.dump keine eigenen Klassen direkt speichern kann.
         return {
             "student": {
                 "matrikelnummer": student.matrikelnummer,

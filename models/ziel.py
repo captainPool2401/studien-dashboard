@@ -5,6 +5,7 @@ from dataclasses import dataclass
 class Ziel:
     """Fachklasse für ein persönliches Studienziel."""
 
+    # Beispiel: "Studium abschließen" mit Zielwert 180 ECTS.
     bezeichnung: str
     zielwert: float
     aktueller_wert: float = 0.0
@@ -24,6 +25,7 @@ class Ziel:
 
     def zielerreichung_prozent(self) -> float:
         """Berechnet die Zielerreichung in Prozent."""
+        # Beispiel: 10 erreichte ECTS von 180 ECTS ergeben ca. 5,56 Prozent.
         if self.zielwert == 0:
             return 0.0
         return self.aktueller_wert / self.zielwert * 100

@@ -1,0 +1,74 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 4427 >>
+stream
+BT /F2 16 Tf 1 0 0 1 57 780 Tm (Abstract - Studien-Dashboard) Tj ET
+BT /F1 10 Tf 1 0 0 1 57 736 Tm (Im Rahmen des Moduls "Objektorientierte und funktionale Programmierung mit Python" wurde ein) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 722 Tm (prototypisches Studien-Dashboard entwickelt. Ziel des Projekts war es, zentrale Informationen zum) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 708 Tm (Studienverlauf übersichtlich darzustellen und dabei die objektorientierte Modellierung bewusst in) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 694 Tm (Python umzusetzen. Das Dashboard zeigt unter anderem Studienfortschritt, erreichte ECTS,) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 680 Tm (gewichteten Notendurchschnitt, Lernstunden, Modulstatus und persönliche Zielwerte an.) Tj ET
+BT /F1 10 Tf 1 0 0 1 57 652 Tm (Ausgangspunkt war die in Phase 1 entwickelte fachliche Modellierung. Dort wurden die zentralen) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 638 Tm (Entity-Klassen wie Student, Studiengang, Semester, Modul, Belegung, Pruefungsleistung und) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 624 Tm (Lerneinheit identifiziert. In Phase 2 wurde diese Modellierung technisch reflektiert und zu einer) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 610 Tm (Schichtenarchitektur weiterentwickelt. Für die finale Umsetzung wurde diese Architektur in Python) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 596 Tm (übertragen. Das Projekt enthält nun getrennte Schichten für Domain, Service, Repository,) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 582 Tm (Controller, View, DTO und Application.) Tj ET
+BT /F1 10 Tf 1 0 0 1 57 554 Tm (Die Domain-Klassen bilden die fachlichen Objekte des Studien-Dashboards ab. Sie verwenden) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 540 Tm (dataclasses, Typannotationen und Enums, um die Datenstruktur klar und nachvollziehbar zu halten.) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 526 Tm (Die Klasse Belegung verbindet einen Studenten mit einem Modul und speichert Status sowie) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 512 Tm (Lernzeiten. Die Note liegt fachlich bei der Pruefungsleistung, wodurch Redundanzen vermieden) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 498 Tm (werden. Ergänzend wurde eine Klasse Ziel eingeführt, damit persönliche Studienziele wie) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 484 Tm (Studienabschluss oder angestrebter Notendurchschnitt sichtbar modelliert werden können.) Tj ET
+BT /F1 10 Tf 1 0 0 1 57 456 Tm (Die Berechnung der Kennzahlen erfolgt im StatisticsService. Dort werden Studienfortschritt,) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 442 Tm (verbleibende ECTS, Notendurchschnitt und Lernstunden berechnet. Die Ergebnisse werden in einem) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 428 Tm (DashboardDataDTO zusammengefasst und an die grafische Oberfläche weitergegeben. Dadurch bleibt die) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 414 Tm (View auf ihre eigentliche Aufgabe beschränkt: die Darstellung der Daten. Der DashboardController) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 400 Tm (vermittelt zwischen View, Service und Repository. Die Application-Klasse erzeugt die benötigten) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 386 Tm (Komponenten und verbindet sie miteinander.) Tj ET
+BT /F1 10 Tf 1 0 0 1 57 358 Tm (Für die Benutzeroberfläche wurde Tkinter gewählt, da es zur Python-Standardbibliothek gehört und) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 344 Tm (für einen Prototyp ohne zusätzliche Abhängigkeiten ausreicht. Die Daten werden in einer JSON-Datei) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 330 Tm (gespeichert. Der Zugriff darauf ist über ein Repository gekapselt, sodass die Speichertechnik) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 316 Tm (später austauschbar wäre. Zusätzlich wurden einfache Tests mit unittest ergänzt, um zentrale) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 302 Tm (Berechnungen nachvollziehbar prüfen zu können.) Tj ET
+BT /F1 10 Tf 1 0 0 1 57 274 Tm (Das Ergebnis entspricht dem Ziel der Arbeit: Es liegt ein lauffähiger Python-Prototyp vor, der die) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 260 Tm (in den vorherigen Phasen entwickelte Modellierung praktisch umsetzt. Besonders gelungen ist die) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 246 Tm (klarere Trennung der Verantwortlichkeiten im Vergleich zum ersten Prototyp. Die Anwendung bleibt) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 232 Tm (dadurch verständlich, wartbar und erweiterbar. Grenzen bestehen weiterhin darin, dass es sich) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 218 Tm (bewusst um einen Prototyp handelt. Eine produktive Anwendung könnte später um Eingabeformulare,) Tj ET
+BT /F1 10 Tf 1 0 0 1 69 204 Tm (umfangreichere Datenvalidierung, Diagramme oder eine Datenbank erweitert werden.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000314 00000 n 
+0000000409 00000 n 
+0000004887 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+5033
+%%EOF
